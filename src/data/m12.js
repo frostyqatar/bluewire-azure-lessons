@@ -119,7 +119,7 @@ export const m12 = {
     {
       title: 'Services and Ingress',
       hook: 'Pods are ephemeral and get new IPs. A Service gives a stable virtual IP in front of a pod set; Ingress routes external HTTP by host and path.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['services', 'ingress', 'networking'],
       nodes: [
         N('user', 'Internet client', 'user', 0, 0, 'https://shop.contoso.com/api'),
@@ -147,7 +147,7 @@ export const m12 = {
     {
       title: 'Azure CNI networking',
       hook: 'Two ways to give pods IPs: flat VNet IPs from the Azure CNI, or an overlay managed inside the cluster. See where the pod IP comes from.',
-      engine: 'bench',
+      engine: 'flow',
       caseLabel: 'Azure CNI · pod IPs from the VNet',
       tags: ['cni', 'networking', 'pods'],
       nodes: [
@@ -405,7 +405,7 @@ export const m12 = {
     {
       title: 'Private AKS clusters',
       hook: 'No public API server endpoint. The control plane is reachable only through a private endpoint inside your VNet — so you need a network path to manage it.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['private cluster', 'aks', 'security'],
       nodes: [
         N('admin', 'Admin workstation', 'user', 0, 0, 'in jumpbox subnet / VPN'),

@@ -7,7 +7,6 @@
 import { icon, brandMark, kindOf } from './engine/icons.js';
 import { esc, store, clamp, cx, prefersReducedMotion } from './engine/util.js';
 import { Stage } from './engine/stage.js';
-import { BenchStage } from './engine/bench/stage.js';
 import { compileFlow, flowCases } from './engine/flow.js';
 import { compileRules } from './engine/rules.js';
 import { codeLines } from './engine/highlight.js';
@@ -167,8 +166,7 @@ function renderHome() {
  * Lesson view skeleton
  * ============================================================ */
 function lessonSkeleton(m, l) {
-  const isBench = l.engine === 'bench';
-  const isWorld = l.engine === 'flow' || l.engine === 'rules' || isBench;
+  const isWorld = l.engine === 'flow' || l.engine === 'rules';
   return `
     <div class="lesson">
       <div class="lv-head">
@@ -177,15 +175,8 @@ function lessonSkeleton(m, l) {
         <p class="hook">${l.hook || ''}</p>
       </div>
       <div class="stage-wrap">
-        <div class="stage${isWorld ? '' : ' stage--alt'}${isBench ? ' stage--bench' : ''}" id="stage">
-          ${isBench ? `
-          <canvas id="bench-canvas" aria-label="Interactive 3D network bench. Drag to rotate, scroll to zoom, click a device to inspect it."></canvas>
-          <div class="casebar" id="casebar"></div>
-          <div class="legend" id="legend"></div>
-          <div class="hud" id="hud">
-            <button type="button" data-act="hud-play" title="Autoplay steps (P)" aria-label="Autoplay steps">${icon('play', 15)}</button>
-            <button type="button" data-act="hud-replay" title="Replay this step (R)" aria-label="Replay this step">${icon('replay', 15)}</button>
-          </div>` : isWorld ? `
+        <div class="stage${isWorld ? '' : ' stage--alt'}" id="stage">
+          ${isWorld ? `
           <div class="stage-grid"></div>
           <div class="aura"></div>
           <div class="casebar" id="casebar"></div>
@@ -235,7 +226,7 @@ function openLesson(mi, ti, { push = true } = {}) {
   S.rt = { lesson: l, m, mi, ti, engine: l.engine || 'flow', stage: null, qPick: {}, pinned: null };
   $('#side').classList.toggle('is-calc', S.rt.engine === 'calc');
 
-  if (S.rt.engine === 'flow' || S.rt.engine === 'bench') initFlow(S.rt, stageEl);
+  if (S.rt.engine === 'flow') initFlow(S.rt, stageEl);
   else if (S.rt.engine === 'rules') initRules(S.rt, stageEl);
   else if (S.rt.engine === 'calc') initCalc(S.rt, stageEl);
   else initQuiz(S.rt, stageEl);
@@ -266,9 +257,7 @@ function initFlow(rt, stageEl) {
   rt.compiled = compileFlow(rt.cases[0]);
   rt.frames = rt.compiled.frames;
   rt.nodeInfo = rt.compiled.nodeInfo;
-  rt.stage = rt.engine === 'bench'
-    ? new BenchStage(stageEl, { onSelect: (id) => onNodeSelect(rt, id) })
-    : new Stage(stageEl, { onSelect: (id) => onNodeSelect(rt, id) });
+  rt.stage = new Stage(stageEl, { onSelect: (id) => onNodeSelect(rt, id) });
   rt.stage.clearAll();
 }
 
@@ -304,7 +293,7 @@ function recompileRules(rt, { keepStep = false } = {}) {
  * Step navigation (all engines)
  * ============================================================ */
 function frameCount(rt) {
-  if (rt.engine === 'flow' || rt.engine === 'rules' || rt.engine === 'bench') return rt.frames.length;
+  if (rt.engine === 'flow' || rt.engine === 'rules') return rt.frames.length;
   if (rt.engine === 'calc') return rt.calcFrames.length;
   return rt.lesson.scenarios.length;
 }
@@ -318,7 +307,7 @@ function gotoStep(i, { instant = false, replay = false } = {}) {
   rt.qPicker = rt.qPicker || {};
   if (S.view === 'lesson') store.set('last', { mi: rt.mi, ti: rt.ti, step: i });
 
-  if (rt.engine === 'flow' || rt.engine === 'rules' || rt.engine === 'bench') {
+  if (rt.engine === 'flow' || rt.engine === 'rules') {
     const frame = rt.frames[i];
     rt.pinned = null;
     let endTime = 0;
@@ -380,7 +369,7 @@ function renderCasebar(rt) {
   if (rt.cases.length > 1) {
     el.innerHTML = `<span class="cb-label">Try it</span><div class="seg-group">${rt.cases.map((c, i) => `<button type="button" class="seg${i === rt.caseIndex ? ' on' : ''}" data-act="case" data-i="${i}">${esc(c.label)}</button>`).join('')}</div>`;
   } else {
-    el.innerHTML = `<span class="cb-hint">${icon('target', 12)} ${esc(l.hint || (rt.engine === 'bench' ? '3D bench · drag to orbit · click a device' : 'Interactive topology · click any box to inspect'))}</span>`;
+    el.innerHTML = `<span class="cb-hint">${icon('target', 12)} ${esc(l.hint || 'Interactive topology · click any box to inspect')}</span>`;
   }
   fitAfterCasebar(rt, el);
 }
@@ -519,7 +508,7 @@ function renderStrip(rt) {
   if (rt.engine === 'calc') { strip.style.display = 'none'; strip.innerHTML = ''; return; }
   strip.style.display = '';
   let items = [];
-  if (rt.engine === 'flow' || rt.engine === 'rules' || rt.engine === 'bench') {
+  if (rt.engine === 'flow' || rt.engine === 'rules') {
     items = rt.frames.map((f, i) => ({ label: f.side.strip || f.side.title, title: f.side.title }));
   } else if (rt.engine === 'quiz') {
     items = rt.lesson.scenarios.map((s, i) => ({ label: s.tab || s.t || `Case ${i + 1}`, title: s.t || `Scenario ${i + 1}`, done: rt.qState?.[i]?.solved }));
@@ -769,14 +758,14 @@ function schedulePlay(endTime = 600) {
   clearTimeout(S.playT);
   if (!S.playing) return;
   const rt = S.rt;
-  if (!rt || (rt.engine !== 'flow' && rt.engine !== 'rules' && rt.engine !== 'bench')) { stopPlay(); return; }
+  if (!rt || (rt.engine !== 'flow' && rt.engine !== 'rules')) { stopPlay(); return; }
   if (S.step >= frameCount(rt) - 1) { stopPlay(); return; }
   S.playT = setTimeout(() => { if (S.playing) gotoStep(S.step + 1); }, endTime + 3400);
 }
 
 function togglePlay() {
   const rt = S.rt;
-  if (!rt || (rt.engine !== 'flow' && rt.engine !== 'rules' && rt.engine !== 'bench')) return;
+  if (!rt || (rt.engine !== 'flow' && rt.engine !== 'rules')) return;
   S.playing = !S.playing;
   updateHud(rt);
   if (S.playing) {
@@ -788,7 +777,7 @@ function togglePlay() {
 function replayStep() {
   const rt = S.rt;
   if (!rt) return;
-  if (rt.engine === 'flow' || rt.engine === 'rules' || rt.engine === 'bench') gotoStep(S.step, { replay: true });
+  if (rt.engine === 'flow' || rt.engine === 'rules') gotoStep(S.step, { replay: true });
 }
 
 /* ============================================================
@@ -910,7 +899,7 @@ function bind() {
       case 'next': stepNext(); break;
       case 'prev': stepPrev(); break;
       case 'gostep': gotoStep(Number(el.dataset.i)); break;
-      case 'case': if (rt?.engine === 'flow' || rt?.engine === 'bench') flowSetCase(rt, Number(el.dataset.i)); break;
+      case 'case': if (rt?.engine === 'flow') flowSetCase(rt, Number(el.dataset.i)); break;
       case 'req': if (rt?.engine === 'rules') { rt.rulesState.reqIndex = Number(el.dataset.i); recompileRules(rt); } break;
       case 'toggle': if (rt?.engine === 'rules') { const id = el.dataset.id; rt.rulesState.on[id] = !rt.rulesState.on[id]; recompileRules(rt); } break;
       case 'qpick': if (rt) {

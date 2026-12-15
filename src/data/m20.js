@@ -9,7 +9,7 @@ export const m20 = {
     {
       title: 'Azure Network Watcher',
       hook: 'Your network diagnostic toolbox: every tool answers one question about what really happens to a packet. See which tool to reach for first.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['network watcher', 'diagnostics'],
       nodes: [
         N('vm', 'Source VM', 'vm', 0, 0, 'where the problem starts'),
@@ -36,7 +36,7 @@ export const m20 = {
     {
       title: 'Packet capture and Wireshark',
       hook: 'When logs and rules do not explain it, look at the packets. Capture on a VM NIC with Network Watcher, pull the .cap file, read the handshake in Wireshark.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['packet capture', 'wireshark', 'tcp'],
       nodes: [
         N('vm', 'Target VM', 'vm', 0, 0, 'NW agent extension'),
@@ -63,7 +63,7 @@ export const m20 = {
     {
       title: 'VNet Flow Logs',
       hook: 'Flow logs record every allowed and denied flow through a VNet — who talked to whom, how much, and whether it was accepted. VNet flow logs replace NSG flow logs.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['vnet flow logs', 'traffic analytics'],
       nodes: [
         N('vm', 'Workloads in VNet', 'vm', 0, 0, 'all NICs / subnets in scope'),
@@ -90,7 +90,7 @@ export const m20 = {
     {
       title: 'IP Flow Verify',
       hook: 'Would an NSG allow or deny this connection, and which rule decided? Point IP Flow Verify at a VM NIC and get an instant verdict.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['ip flow verify', 'nsg', 'verdict'],
       nodes: [
         N('src', 'Client 203.0.113.9:51422', 'user', 0, 0, '5-tuple input'),
@@ -117,7 +117,7 @@ export const m20 = {
     {
       title: 'Effective Routes',
       hook: 'The route table a NIC actually uses: system routes, UDRs and BGP routes merged with their source. When traffic goes to the wrong place, read this first.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['effective routes', 'udr', 'bgp'],
       nodes: [
         N('nic', 'NIC app-vm', 'link', 0, 0, '10.0.1.4 in snet-app'),
@@ -145,7 +145,7 @@ export const m20 = {
     {
       title: 'Next Hop diagnostics',
       hook: 'One call answers “if this VM sends to that IP, where does the packet go next?” Use it to confirm routing before blaming the firewall.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['next hop', 'routing', 'troubleshooting'],
       nodes: [
         N('vm', 'Source VM NIC', 'vm', 0, 0, '10.0.1.4'),

@@ -9,7 +9,7 @@ export const m01 = {
     {
       title: 'Virtual Networks (VNets) and subnetting',
       hook: 'A VNet is your own isolated address space in Azure. Subnets carve it into segments you can secure, delegate and route separately.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['vnet', 'subnet'],
       nodes: [
         N('inet', 'Internet', 'internet', 0, 0, 'public network'),
@@ -86,7 +86,7 @@ export const m01 = {
     {
       title: 'VNet Peering and gateway transit',
       hook: 'Peering joins two VNets over Microsoft’s backbone as if they were one network. Gateway transit lets a spoke borrow the hub’s gateway to reach on-premises.',
-      engine: 'bench',
+      engine: 'flow',
       caseLabel: 'Peering + gateway transit',
       tags: ['peering', 'gateway transit'],
       nodes: [
@@ -139,7 +139,7 @@ export const m01 = {
     {
       title: 'User-Defined Routes (UDR)',
       hook: 'System routes get traffic moving. A route table overrides them, letting you steer subnets through a firewall, an NVA or a black hole.',
-      engine: 'bench',
+      engine: 'flow',
       caseLabel: 'Force traffic through a firewall',
       tags: ['udr', 'route table', 'next hop'],
       nodes: [
@@ -354,7 +354,7 @@ export const m01 = {
     {
       title: 'Hub-and-Spoke architecture',
       hook: 'One hub holds the shared plumbing — gateway, firewall, DNS, Bastion. Spokes hold workloads and reach each other only through the hub.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['hub', 'spoke', 'firewall'],
       nodes: [
         N('onprem', 'On-premises', 'onprem', 0, 0, '192.168.0.0/16'),
@@ -387,7 +387,7 @@ export const m01 = {
     {
       title: 'Azure Virtual WAN',
       hook: 'A managed networking fabric: branches, sites, VNets and users connect to a Microsoft-run hub and get any-to-any transit without hand-building gateways.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['virtual wan', 'branch', 'bgp'],
       nodes: [
         N('br1', 'Branch · Tokyo', 'branch', 0, 0, 'BGP ASN 65001'),

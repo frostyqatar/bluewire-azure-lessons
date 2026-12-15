@@ -79,7 +79,7 @@ export const m11 = {
     {
       title: 'VNet Integration',
       hook: 'By default App Service talks to the internet. Regional VNet Integration gives outbound traffic a private IP in your subnet so it can reach VNet and on-premises resources.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['vnet integration', 'app service'],
       nodes: [
         N('app', 'App Service', 'app', 0, 1, 'outbound via delegation subnet'),
@@ -107,7 +107,7 @@ export const m11 = {
     {
       title: 'Private Endpoints (App Service)',
       hook: 'Make the app reachable only from your VNet: a private endpoint gives it a private IP, and public access is switched off.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['private endpoint', 'app service'],
       nodes: [
         N('vm', 'Client VM', 'vm', 0, 1, '10.0.1.4 · in vnet-app'),

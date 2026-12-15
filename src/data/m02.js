@@ -9,7 +9,7 @@ export const m02 = {
     {
       title: 'Site-to-Site VPN',
       hook: 'A Site-to-Site VPN stitches an on-premises network to a VNet with an IPsec tunnel over the public internet.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['vpn', 'ipsec', 'gateway'],
       nodes: [
         N('onprem', 'On-premises LAN', 'onprem', 0, 0, '192.168.1.0/24'),
@@ -40,7 +40,7 @@ export const m02 = {
     {
       title: 'Point-to-Site VPN',
       hook: 'Individual laptops join the VNet with a VPN client — no on-premises gateway appliance required.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['p2s', 'vpn', 'certificate'],
       nodes: [
         N('laptop', 'Developer laptop', 'client', 0, 0, 'VPN client'),
@@ -70,7 +70,7 @@ export const m02 = {
     {
       title: 'Azure ExpressRoute',
       hook: 'A private, dedicated circuit from your datacenter into Microsoft’s network — no public internet on the data path.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['expressroute', 'private peering', 'bgp'],
       nodes: [
         N('onprem', 'On-premises', 'onprem', 0, 0, '192.168.1.0/24'),
@@ -101,7 +101,7 @@ export const m02 = {
     {
       title: 'BGP routing and route propagation',
       hook: 'BGP is how hybrid routes learn about each other. Watch an on-premises prefix travel: on-prem router → VPN gateway → VNet subnets → peered spokes.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['bgp', 'route propagation'],
       nodes: [
         N('onprem', 'On-prem router', 'onprem', 0, 0, 'ASN 65001'),
@@ -167,7 +167,7 @@ export const m02 = {
     {
       title: 'Active-active VPN gateways',
       hook: 'One tunnel is a single point of failure. Active-active gives the gateway two public IPs, two instances and two tunnels from day one.',
-      engine: 'bench',
+      engine: 'flow',
       caseLabel: 'Active-passive (default)',
       tags: ['ha', 'vpn', 'gateway'],
       nodes: [
@@ -211,7 +211,7 @@ export const m02 = {
     {
       title: 'Forced tunneling',
       hook: 'By default VMs reach the internet directly. Forced tunneling sends that traffic back down the VPN or ExpressRoute so on-premises controls inspect it.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['forced tunneling', 'udr', 'egress'],
       nodes: [
         N('vm', 'app-vm', 'vm', 0, 1, '10.0.1.4'),
@@ -241,7 +241,7 @@ export const m02 = {
     {
       title: 'Asymmetric routing',
       hook: 'Request goes one way, reply goes another. Stateful firewalls and gateways hate it — and this is the classic “ping works, TCP times out” hybrid bug.',
-      engine: 'bench',
+      engine: 'flow',
       caseLabel: 'Broken: return path skips the firewall',
       tags: ['asymmetric', 'routing', 'firewall'],
       nodes: [

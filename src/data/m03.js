@@ -9,7 +9,7 @@ export const m03 = {
     {
       title: 'Azure Public and Private DNS Zones',
       hook: 'Public zones answer the internet; private zones answer only the VNets you link. Same DNS service, two very different audiences.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['dns', 'private zone'],
       nodes: [
         N('user', 'Internet client', 'user', 0, 0, 'resolver 8.8.8.8'),
@@ -39,7 +39,7 @@ export const m03 = {
     {
       title: 'Azure DNS Private Resolver',
       hook: 'A managed DNS forwarder inside a subnet: one endpoint receives queries from on-premises, another forwards to on-premises.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['dns', 'private resolver'],
       nodes: [
         N('client', 'On-prem client', 'onprem', 0, 0, 'asks 192.168.1.10'),
@@ -67,7 +67,7 @@ export const m03 = {
     {
       title: 'Conditional DNS forwarding',
       hook: 'Send only the names your on-premises DNS cannot answer to Azure — and only the names Azure cannot answer back on-premises.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['dns', 'forwarding'],
       nodes: [
         N('vm', 'VM in Azure', 'vm', 0, 0, '10.0.1.4'),
@@ -98,7 +98,7 @@ export const m03 = {
     {
       title: 'Private Endpoints',
       hook: 'A private endpoint gives a PaaS service a private IP inside your VNet. The service keeps its identity; the traffic stops using the public internet.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['private endpoint', 'paas'],
       nodes: [
         N('vm', 'app-vm', 'vm', 0, 1, '10.0.1.4'),
@@ -125,7 +125,7 @@ export const m03 = {
     {
       title: 'Private Link Service',
       hook: 'Private endpoints consume services. Private Link Service lets you publish your own service behind a Standard Load Balancer for customers to consume privately.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['private link', 'pls'],
       nodes: [
         N('cust', 'Customer VNet', 'vnet', 0, 0, '10.5.0.0/16'),
@@ -153,7 +153,7 @@ export const m03 = {
     {
       title: 'Service Endpoints',
       hook: 'Service endpoints keep traffic to Azure PaaS on the Microsoft backbone — but the service keeps its public IP and the endpoint has no private address of its own.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['service endpoint', 'storage'],
       nodes: [
         N('vm', 'app-vm', 'vm', 0, 1, '10.0.1.4'),
@@ -179,7 +179,7 @@ export const m03 = {
     {
       title: 'Hybrid DNS resolution',
       hook: 'Follow one query end-to-end: on-prem client → on-prem DNS → conditional forwarder → inbound endpoint → private zone → private endpoint IP.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['hybrid dns', 'private endpoint'],
       nodes: [
         N('client', 'On-prem app server', 'onprem', 0, 0, '192.168.1.20'),
@@ -209,7 +209,7 @@ export const m03 = {
     {
       title: 'Split-horizon DNS',
       hook: 'One name, two answers: the public internet reaches a public IP, while VNets and on-premises resolve the same name to a private address.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['split-horizon', 'private zone'],
       nodes: [
         N('user', 'Internet user', 'user', 0, 0, 'public resolver'),

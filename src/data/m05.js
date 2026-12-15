@@ -9,7 +9,7 @@ export const m05 = {
     {
       title: 'Azure Firewall Premium',
       hook: 'A managed, stateful firewall-as-a-service in its own subnet. Premium adds TLS inspection and signature-based IDPS on top of FQDN filtering.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['azure firewall', 'premium'],
       nodes: [
         N('vm', 'app-vm', 'vm', 0, 1, '10.1.0.4'),
@@ -67,7 +67,7 @@ export const m05 = {
     {
       title: 'DNAT and SNAT',
       hook: 'Two address translations, two directions: DNAT publishes an internal service; SNAT hides internal clients behind the firewall’s public IP.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['dnat', 'snat'],
       nodes: [
         N('user', 'Internet client', 'user', 0, 0, '203.0.113.9'),
@@ -96,7 +96,7 @@ export const m05 = {
     {
       title: 'Network Virtual Appliances (NVA)',
       hook: 'A firewall VM you manage yourself — often a vendor appliance. It only works if IP forwarding is on and both directions are routed through it.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['nva', 'udr', 'ip forwarding'],
       nodes: [
         N('vmA', 'web-vm', 'vm', 0, 0, '10.1.1.4'),
@@ -126,7 +126,7 @@ export const m05 = {
     {
       title: 'TLS inspection',
       hook: 'Without inspection the firewall only sees the SNI hostname. With it, the firewall re-signs the connection so it can read and inspect the encrypted payload.',
-      engine: 'bench',
+      engine: 'flow',
       caseLabel: 'No inspection (SNI only)',
       tags: ['tls inspection', 'premium', 'certificates'],
       nodes: [
@@ -186,7 +186,7 @@ export const m05 = {
     {
       title: 'DDoS Protection',
       hook: 'Volumetric attacks are absorbed before they touch your VNet. See where Azure scrubs the traffic and what the paid plans add.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['ddos', 'protection'],
       nodes: [
         N('bot', 'Attacker botnet', 'internet', 0, 0, 'UDP flood · SYN flood'),
@@ -216,7 +216,7 @@ export const m05 = {
     {
       title: 'Network segmentation',
       hook: 'A flat VNet lets every VM reach every other VM. Segmentation splits it into zones with NSG rules and a firewall between them.',
-      engine: 'bench',
+      engine: 'flow',
       caseLabel: 'Segmented (recommended)',
       tags: ['segmentation', 'nsg', 'zero trust'],
       nodes: [
@@ -260,7 +260,7 @@ export const m05 = {
     {
       title: 'Centralized traffic inspection',
       hook: 'Every spoke, on-premises site and branch sends its traffic through one hub firewall. Watch east-west and north-south flows share the same policy.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['hub', 'firewall', 'inspection'],
       nodes: [
         N('onprem', 'On-premises', 'onprem', 0, 0, '192.168.0.0/16'),

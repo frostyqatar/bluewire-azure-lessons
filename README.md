@@ -65,20 +65,6 @@ node tools/gen-objects.mjs vm lb     # only named objects
 
 22 objects are rendered (aks, ap, building, cloud, controller, db, dns, firewall, gateway, identity, kv, lb, monitor, pipeline, route, router, server, shield, storage, switch, vm, vnet). Topology nodes show the object when the node `kind` maps to one (`src/engine/icons.js`: `OBJ` / `KIND`), and fall back to the monogram glyph otherwise. Sculta is GPL-3.0 and was used only as a build-time renderer â€” no Sculta engine code is shipped; the rendered PNGs are assets.
 
-## 3D bench lessons
-
-45 networking flow lessons render as a paper-diorama 3D bench instead of the flat diagram stage â€” same
-content, steps, side panel and inspector; the stage is interactive 3D (drag to orbit, scroll to zoom,
-click a device). Convert more by changing `engine: 'flow'` to `'bench'`.
-
-Covers advanced networking, hybrid connectivity (VPN, ExpressRoute, BGP, tunneling), DNS/private
-endpoints, load balancing/TLS, firewall/DDoS/segmentation, App Service networking, AKS networking and
-Network Watcher diagnostics. Identity, storage, compute, databases, messaging, IaC, monitoring graphs,
-backup/DR, governance and abstract troubleshooting lessons stay flat on purpose.
-
-Renderer: `src/engine/bench/` (BenchStage + procedural props + Scene Kit modules). Details and the full
-list: `D:\Development\visual_library\docs\UPGRADE-bench-engine.md`.
-
 ## Verification
 
 ```powershell

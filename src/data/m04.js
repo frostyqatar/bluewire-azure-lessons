@@ -9,7 +9,7 @@ export const m04 = {
     {
       title: 'Azure Load Balancer',
       hook: 'A layer-4 load balancer spreads TCP and UDP flows across a backend pool. It never reads HTTP — it just forwards packets fast.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['load balancer', 'l4'],
       nodes: [
         N('client', 'Client', 'user', 0, 1, '203.0.113.9'),
@@ -39,7 +39,7 @@ export const m04 = {
     {
       title: 'Azure Application Gateway',
       hook: 'A layer-7 reverse proxy: it reads URLs and headers, terminates TLS, runs WAF, and routes requests to different backend pools by path or host.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['application gateway', 'l7'],
       nodes: [
         N('client', 'Client', 'user', 0, 1, 'https://shop.contoso.com'),
@@ -69,7 +69,7 @@ export const m04 = {
     {
       title: 'Azure Front Door',
       hook: 'A global anycast edge that accepts users at the nearest Microsoft PoP, then forwards requests to the healthiest origin — on Azure or anywhere.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['front door', 'global', 'cdn'],
       nodes: [
         N('u1', 'User · Tokyo', 'user', 0, 0, 'anycast to Tokyo PoP'),
@@ -97,7 +97,7 @@ export const m04 = {
     {
       title: 'Azure Traffic Manager',
       hook: 'DNS is the load balancer. Traffic Manager answers each resolver with the endpoint you want — priority, performance, weighted or geographic.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['traffic manager', 'dns'],
       nodes: [
         N('client', 'Client', 'user', 0, 0, 'asks resolver for app.contoso.com'),
@@ -174,7 +174,7 @@ export const m04 = {
     {
       title: 'TLS termination',
       hook: 'Where does encryption stop? Watch a request get decrypted at Application Gateway, inspected, then re-encrypted to the backend.',
-      engine: 'bench',
+      engine: 'flow',
       caseLabel: 'Terminate at gateway, HTTP to backend',
       tags: ['tls', 'certificates'],
       nodes: [
@@ -215,7 +215,7 @@ export const m04 = {
     {
       title: 'Health probes',
       hook: 'Load balancers only send traffic to backends that answer the probe. Watch three VMs, one bad deploy, and traffic rerouting in seconds.',
-      engine: 'bench',
+      engine: 'flow',
       tags: ['probes', 'health'],
       nodes: [
         N('lb', 'Load Balancer', 'lb', 0, 1, 'public IP · rule :80'),
@@ -244,7 +244,7 @@ export const m04 = {
     {
       title: 'Session persistence',
       hook: 'Load balancers map each flow to a backend with a hash. Change the distribution mode and watch which backend the same client lands on.',
-      engine: 'bench',
+      engine: 'flow',
       caseLabel: '5-tuple (default)',
       tags: ['session persistence', 'flow hash'],
       nodes: [
