@@ -1010,7 +1010,8 @@ function boot() {
   // Resume where the learner left off when they open the root link.
   const last = store.get('last', null);
   const r = parseHash();
-  if (!r) {
+  const bareRoot = !location.hash || location.hash === '#';
+  if (!r && bareRoot) {
     const m = last && modules[last.mi];
     const topic = m && m.topics[last.ti];
     if (m && topic) {
