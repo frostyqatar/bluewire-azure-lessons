@@ -1,17 +1,17 @@
-# Bluewire — interactive Azure lessons
+﻿# Bluewire â€” interactive Azure lessons
 
-An interactive Azure study site built from the 20-module curriculum: **20 modules · 234 topics**, every topic a small hands-on lab (not static text).
+An interactive Azure study site built from the 20-module curriculum: **20 modules Â· 234 topics**, every topic a small hands-on lab (not static text).
 
 - **Stack:** React-free Vite + vanilla JS. No runtime dependencies besides the bundled fonts.
 - **Port:** 4180 (`npm run preview`).
-- **Verified:** `node tools/verify.mjs audit` → 234 lessons, 0 problems, 0 JS errors, in a real Chromium browser (Playwright).
+- **Verified:** `node tools/verify.mjs audit` â†’ 234 lessons, 0 problems, 0 JS errors, in a real Chromium browser (Playwright).
 
 ## Run
 
 ```powershell
 cd D:\Development\azure_lessons
 npm install
-npm run build        # stop any running preview first — a rebuild crashes the preview server
+npm run build        # stop any running preview first â€” a rebuild crashes the preview server
 npm run preview      # http://localhost:4180/
 ```
 
@@ -27,7 +27,7 @@ npm run preview      # http://localhost:4180/
 | `src/engine/rules.js` | Compiles priority-ordered rule lists (first match wins) and request switching |
 | `src/engine/{icons,highlight,util}.js` | Icons + 3D object glyphs, code highlighting, helpers |
 | `src/data/dsl.js` | Authoring helpers: `N, E, Z, S, R, RQ, Q, SC, ORD, F, RG, TG, bars, blocks, note` + CIDR helpers |
-| `src/data/m01.js` … `m20.js` | The 234 lessons (see DSL below) |
+| `src/data/m01.js` â€¦ `m20.js` | The 234 lessons (see DSL below) |
 | `src/data/index.js` | Assembles modules, stats, neighbours |
 | `src/styles.css` | All styling (dark blueprint theme) |
 | `tools/gen-objects.mjs` | Renders the 22 Sculta 3D objects into `public/objects/` (also writes the Linkstate copy) |
@@ -39,10 +39,10 @@ npm run preview      # http://localhost:4180/
 
 Every module file exports `{ id, title, tone, blurb, topics }`, where each topic is a lesson with `title`, `hook`, `engine` and engine fields:
 
-- **`flow`** — `nodes: [N(id, label, kind, col, row, sub)]`, `edges: [E(a, b)]`, `zones`, `steps: [S(title, tag, say, { at, pkt, ok, bad, warn, spot, badges, callout:{at,text,side,dx,dy,tone}, kv, code, q })]`, `q`. Optional `cases: [{ label, hook, steps, nodes?, edges? }]` overrides for "try it" variants (used in several modules, e.g. `m01.js`, `m05.js`).
-- **`rules`** — `ruleSet`, `intro`, `fields`, `rules: [R(name, pri, action, sub, when)]`, `requests: [RQ(label, attrs, {tab})]`, optional `toggles: [{id,label,badge,rule}]`, `code`, `q`.
-- **`calc`** — `controls: [F / RG / TG]`, `compute(v) → { stats, verdict:{ok,title,text}, vizHtml, inspNote?, ok?, util? }`, optional `mission: { text, check(v, out) }`, `explain`, `code`, `q`.
-- **`quiz`** — `scenarios: [SC(t, q, opts, a, why, {facts, tab}) | ORD(t, q, items, why, {facts, tab})]`.
+- **`flow`** â€” `nodes: [N(id, label, kind, col, row, sub)]`, `edges: [E(a, b)]`, `zones`, `steps: [S(title, tag, say, { at, pkt, ok, bad, warn, spot, badges, callout:{at,text,side,dx,dy,tone}, kv, code, q })]`, `q`. Optional `cases: [{ label, hook, steps, nodes?, edges? }]` overrides for "try it" variants (used in several modules, e.g. `m01.js`, `m05.js`).
+- **`rules`** â€” `ruleSet`, `intro`, `fields`, `rules: [R(name, pri, action, sub, when)]`, `requests: [RQ(label, attrs, {tab})]`, optional `toggles: [{id,label,badge,rule}]`, `code`, `q`.
+- **`calc`** â€” `controls: [F / RG / TG]`, `compute(v) â†’ { stats, verdict:{ok,title,text}, vizHtml, inspNote?, ok?, util? }`, optional `mission: { text, check(v, out) }`, `explain`, `code`, `q`.
+- **`quiz`** â€” `scenarios: [SC(t, q, opts, a, why, {facts, tab}) | ORD(t, q, items, why, {facts, tab})]`.
 
 `kv` arrays in `flow` steps are single-line arrays closed on the same line (a missing `]` is the most common syntax slip).
 
@@ -59,15 +59,15 @@ const png = s.exportViewPngBytes({ view: 'iso', size: 256, transparent: true, la
 ```
 
 ```powershell
-node tools/gen-objects.mjs           # all 22 objects → azure_lessons/public/objects + network_roadmap/public/objects
+node tools/gen-objects.mjs           # all 22 objects â†’ azure_lessons/public/objects + network_roadmap/public/objects
 node tools/gen-objects.mjs vm lb     # only named objects
 ```
 
-22 objects are rendered (aks, ap, building, cloud, controller, db, dns, firewall, gateway, identity, kv, lb, monitor, pipeline, route, router, server, shield, storage, switch, vm, vnet). Topology nodes show the object when the node `kind` maps to one (`src/engine/icons.js`: `OBJ` / `KIND`), and fall back to the monogram glyph otherwise. Sculta is GPL-3.0 and was used only as a build-time renderer — no Sculta engine code is shipped; the rendered PNGs are assets.
+22 objects are rendered (aks, ap, building, cloud, controller, db, dns, firewall, gateway, identity, kv, lb, monitor, pipeline, route, router, server, shield, storage, switch, vm, vnet). Topology nodes show the object when the node `kind` maps to one (`src/engine/icons.js`: `OBJ` / `KIND`), and fall back to the monogram glyph otherwise. Sculta is GPL-3.0 and was used only as a build-time renderer â€” no Sculta engine code is shipped; the rendered PNGs are assets.
 
 ## 3D bench lessons
 
-45 networking flow lessons render as a paper-diorama 3D bench instead of the flat diagram stage — same
+45 networking flow lessons render as a paper-diorama 3D bench instead of the flat diagram stage â€” same
 content, steps, side panel and inspector; the stage is interactive 3D (drag to orbit, scroll to zoom,
 click a device). Convert more by changing `engine: 'flow'` to `'bench'`.
 
@@ -84,7 +84,7 @@ list: `D:\Development\visual_library\docs\UPGRADE-bench-engine.md`.
 ```powershell
 $env:BASE='http://localhost:4180/'
 node tools/verify.mjs audit          # every lesson: render, step, quiz, no JS errors
-node tools/verify.mjs shots 5 1      # screenshots for module 5, topic 1 → shots/
+node tools/verify.mjs shots 5 1      # screenshots for module 5, topic 1 â†’ shots/
 ```
 
 Key behaviours checked: every step renders a title + stage; flow steps advance; quiz answers can be selected; calc stages render; no console/page errors.
