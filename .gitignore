@@ -1,0 +1,7 @@
+﻿node_modules/
+dist/
+shots/
+shots-bench/
+preview.log
+*.log
+.DS_Store
